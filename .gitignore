@@ -67,3 +67,30 @@ node_modules/
 
 # dataconnect generated files
 .dataconnect
+# Dependencies
+node_modules/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Private keys and credentials
+*.pem
+*.key
+serviceAccountKey.json
+service-account.json
+*-firebase-adminsdk-*.json
+
+# Firebase cache
+.firebase/
+
+# Debug logs
+npm-debug.log*
+
+# Additional sensitive credentials
+*.p12
+*.pfx
+*.jks
+secrets/
+credentials/
