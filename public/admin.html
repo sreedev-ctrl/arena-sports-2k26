@@ -1,310 +1,314 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>ARENA 2K26 | Admin Dashboard</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
+    <title>ARENA SPORTS 2K26 | Admin Dashboard</title>
     <link rel="stylesheet" href="css/admin.css">
 </head>
 
 <body>
 
-    <!-- LOGIN -->
+<!-- LOGIN -->
+<section id="loginSection" class="login-wrapper">
 
-    <section id="loginSection" class="login-section">
+    <div class="login-card">
 
-        <div class="login-card">
+        <div class="brand-icon">🏆</div>
 
-            <div class="login-logo">ARENA<span>26</span></div>
+        <h1>ARENA <span>SPORTS</span></h1>
+        <p class="login-subtitle">2K26 Administration Portal</p>
 
-            <p class="login-label">OFFICIAL ADMINISTRATION</p>
+        <form id="loginForm">
 
-            <h1>ADMIN LOGIN</h1>
+            <label>Email Address</label>
+            <input type="email" id="loginEmail"
+                   placeholder="Enter your email" required>
 
-            <p class="login-description">
-                Sign in to manage the ARENA championship.
-            </p>
+            <label>Password</label>
 
-            <form id="loginForm">
+            <div class="password-container">
+                <input type="password" id="loginPassword"
+                       placeholder="Enter your password" required>
 
-                <label>Email Address</label>
-                <input type="email" id="adminEmail" required placeholder="Admin email">
+                <button type="button" id="togglePassword">👁</button>
+            </div>
 
-                <label>Password</label>
-                <input type="password" id="adminPassword" required placeholder="Password">
+            <button type="submit" class="primary-button">
+                Login to Dashboard
+            </button>
 
-                <button type="submit" id="loginButton">
-                    SIGN IN →
-                </button>
+            <button type="button" id="forgotPassword"
+                    class="forgot-button">
+                Forgot Password?
+            </button>
 
-                <p id="loginError"></p>
+            <p id="loginStatus" class="status-message"></p>
 
-            </form>
+        </form>
 
-            <a href="index.html" class="back-link">← BACK TO WEBSITE</a>
+    </div>
+
+</section>
+
+
+<!-- ADMIN DASHBOARD -->
+<section id="adminDashboard" class="hidden">
+
+    <header class="main-header">
+
+        <div class="header-brand">
+
+            <div class="brand-icon small">🏆</div>
+
+            <div>
+                <h2>ARENA <span>SPORTS</span></h2>
+                <p>2K26 MANAGEMENT PORTAL</p>
+            </div>
 
         </div>
 
-    </section>
+        <button id="logoutButton" class="logout-button">
+            Logout ↗
+        </button>
+
+    </header>
 
 
-    <!-- ADMIN DASHBOARD -->
+    <main class="page-container">
 
-    <section id="adminDashboard" hidden>
+        <!-- DASHBOARD HEADING -->
+        <section class="dashboard-hero">
 
-        <aside class="sidebar">
+            <div>
+                <span class="section-tag">ADMINISTRATION PANEL</span>
 
-            <div class="sidebar-logo">
-                ARENA<span>26</span>
+                <h1>Admin Dashboard</h1>
+
+                <p>Manage Competition Results and Scores</p>
             </div>
 
-            <p class="sidebar-label">MANAGEMENT</p>
+            <div class="hero-icon">⚡</div>
 
-            <a href="#overview">◈ Overview</a>
-            <a href="#events">▣ Events</a>
-            <a href="#participants">♟ Participants</a>
-            <a href="#results">▤ Results</a>
-            <a href="#published">✓ Published Data</a>
+        </section>
 
-            <div class="sidebar-bottom">
-                <a href="index.html">↗ Public Website</a>
-                <button id="logoutButton">LOG OUT ↗</button>
+
+        <!-- DASHBOARD ACTIONS -->
+        <section class="action-grid">
+
+            <div class="action-card">
+
+                <div class="action-icon backup-icon">⬇</div>
+
+                <h3>Database Backup</h3>
+
+                <p>
+                    Download a JSON export of accessible competition
+                    data to protect your stored information.
+                </p>
+
+                <button id="backupButton" class="action-button">
+                    Download Database Backup
+                </button>
+
+                <p id="backupStatus" class="action-status"></p>
+
             </div>
 
-        </aside>
+
+            <div class="action-card">
+
+                <div class="action-icon sync-icon">⟳</div>
+
+                <h3>Score Synchronization</h3>
+
+                <p>
+                    Recalculate competition points and synchronize
+                    scores across all three leadership groups.
+                </p>
+
+                <button id="syncButton"
+                        class="action-button sync-button">
+                    Synchronize Scores
+                </button>
+
+                <p id="syncStatus" class="action-status"></p>
+
+            </div>
+
+        </section>
 
 
-        <main class="admin-main">
+        <!-- RESULT ENTRY -->
+        <section class="panel">
 
-            <header class="admin-header">
+            <div class="panel-heading">
 
                 <div>
-                    <p>ARENA / ADMINISTRATION</p>
-                    <h1>CONTROL CENTER</h1>
+                    <span class="section-tag">COMPETITION MANAGEMENT</span>
+
+                    <h2>Publish Competition Results</h2>
+
+                    <p>
+                        Enter event details and winning participants.
+                    </p>
                 </div>
 
-                <div class="admin-status">
-                    <span></span> ADMINISTRATOR
-                </div>
-
-            </header>
+            </div>
 
 
-            <!-- OVERVIEW -->
+            <form id="resultForm">
 
-            <section id="overview">
+                <div class="form-grid">
 
-                <div class="section-title">
-                    <h2>OVERVIEW</h2>
-                    <p>Championship statistics</p>
-                </div>
+                    <div class="form-group">
 
-                <div class="stats-grid">
+                        <label>Event Name</label>
 
-                    <div class="stat-card">
-                        <span>TOTAL EVENTS</span>
-                        <strong id="totalEvents">0</strong>
+                        <input type="text" id="eventName"
+                               placeholder="Enter event name" required>
+
                     </div>
 
-                    <div class="stat-card">
-                        <span>PARTICIPANTS</span>
-                        <strong id="totalParticipants">0</strong>
+
+                    <div class="form-group">
+
+                        <label>Event Category</label>
+
+                        <select id="eventCategory" required>
+
+                            <option value="">Select category</option>
+                            <option value="Sports">Sports</option>
+                            <option value="Games">Games</option>
+
+                        </select>
+
                     </div>
 
-                    <div class="stat-card">
-                        <span>PUBLISHED RESULTS</span>
-                        <strong id="publishedResults">0</strong>
+
+                    <div class="form-group">
+
+                        <label>Event Type</label>
+
+                        <select id="eventType" required>
+
+                            <option value="">Select event type</option>
+                            <option value="Individual">Individual</option>
+                            <option value="Group">Group</option>
+
+                        </select>
+
                     </div>
 
-                    <div class="stat-card">
-                        <span>DRAFT RESULTS</span>
-                        <strong id="draftResults">0</strong>
+
+                  <div class="form-group">
+    <label>Gender</label>
+
+    <select id="eventGender" required>
+        <option value="">Select gender</option>
+        <option value="Men">Men</option>
+        <option value="Women">Women</option>
+        <option value="Mixed">Mixed</option>
+    </select>
+</div>
+
                     </div>
 
                 </div>
 
-            </section>
 
+                <!-- PARTICIPANTS -->
+                <div class="student-section">
 
-            <!-- EVENTS -->
+                    <div class="student-heading">
 
-            <section id="events" class="admin-section">
+                        <div>
+                            <h3>Winner Details</h3>
+                            <p>Add participants and their positions.</p>
+                        </div>
 
-                <div class="section-title">
-                    <h2>EVENT MANAGEMENT</h2>
-                    <p>Create sports competitions</p>
+                        <button type="button"
+                                id="addStudentButton"
+                                class="add-button">
+
+                            + Add Another Student
+
+                        </button>
+
+                    </div>
+
+                    <div id="studentEntries"></div>
+
                 </div>
 
-                <form id="eventForm" class="admin-card">
 
-                    <label>Event Name</label>
-                    <input id="eventName" required placeholder="Example: 100M Men's Final">
-
-                    <label>Event Category</label>
-
-                    <select id="eventCategory" required>
-                        <option value="">Select Category</option>
-                        <option>Track</option>
-                        <option>Walking</option>
-                        <option>Relay</option>
-                        <option>Throwing</option>
-                        <option>Jumping</option>
-                        <option>March Past</option>
-                    </select>
-
-                    <label>Competition Type</label>
-
-                    <select id="eventType" required>
-                        <option value="individual">Individual Event</option>
-                        <option value="group">Group Event</option>
-                    </select>
-
-                    <label>Gender</label>
-
-                    <select id="eventGender" required>
-                        <option value="Men">Men</option>
-                        <option value="Women">Women</option>
-                        <option value="Mixed">Mixed</option>
-                    </select>
-
-                    <label>Performance Measurement</label>
-
-                    <select id="measurementType" required>
-                        <option value="time">Timing (seconds)</option>
-                        <option value="distance">Distance (metres)</option>
-                        <option value="points">Points</option>
-                    </select>
-
-                    <button type="submit">CREATE EVENT +</button>
-
-                    <p id="eventMessage"></p>
-
-                </form>
-
-                <div id="eventsList" class="admin-card">
-                    No events created yet.
-                </div>
-
-            </section>
-
-
-            <!-- PARTICIPANTS -->
-
-            <section id="participants" class="admin-section">
-
-                <div class="section-title">
-                    <h2>PARTICIPANTS</h2>
-                    <p>Athlete registration</p>
-                </div>
-
-                <form id="participantForm" class="admin-card">
-
-                    <label>Participant Name</label>
-                    <input id="participantName" required>
-
-                    <label>Team</label>
-
-                    <select id="participantTeam" required>
-                        <option value="">Select Team</option>
-                        <option value="titans">Titans</option>
-                        <option value="phoenix">Phoenix</option>
-                        <option value="spectra">Spectra</option>
-                    </select>
-
-                    <label>Event</label>
-                    <select id="participantEvent" required>
-                        <option value="">Select Event</option>
-                    </select>
-
-                    <button type="submit">REGISTER PARTICIPANT +</button>
-
-                    <p id="participantMessage"></p>
-
-                </form>
-
-                <div id="participantsList" class="admin-card">
-                    No participants registered yet.
-                </div>
-
-            </section>
-
-
-            <!-- RESULTS -->
-
-            <section id="results" class="admin-section">
-
-                <div class="section-title">
-                    <h2>RESULT MANAGEMENT</h2>
-                    <p>Enter performances and calculate rankings</p>
-                </div>
-
-                <div class="admin-card">
-
-                    <label>Select Event</label>
-                    <select id="resultEvent">
-                        <option value="">Select Event</option>
-                    </select>
-
-                    <div id="resultParticipants"></div>
-
-                    <button type="button" id="calculateButton">
-                        CALCULATE RANKINGS
-                    </button>
-
-                    <div id="calculatedResults"></div>
-
-                    <button type="button" id="saveDraftButton">
-                        SAVE AS DRAFT
-                    </button>
-
-                    <button type="button" id="publishButton">
-                        PUBLISH RESULTS
-                    </button>
+                <div class="publish-area">
 
                     <p id="resultMessage"></p>
 
-                </div>
+                    <button type="submit"
+                            id="publishEventButton"
+                            class="publish-button">
 
-            </section>
+                        Publish Event Results
 
-
-            <!-- PUBLISHED DATA -->
-
-            <section id="published" class="admin-section">
-
-                <div class="section-title">
-                    <h2>PUBLISHED DATA</h2>
-                    <p>Download official championship records</p>
-                </div>
-
-                <div class="admin-card">
-
-                    <button id="downloadExcel">DOWNLOAD EXCEL</button>
-                    <button id="downloadCSV">DOWNLOAD CSV</button>
-                    <button id="downloadJSON">DOWNLOAD JSON</button>
-
-                    <div id="publishedList"></div>
+                    </button>
 
                 </div>
 
-            </section>
+            </form>
 
-            <footer class="admin-footer">
-                ARENA SPORTS MEET 2K26 · ADMINISTRATION PANEL
-            </footer>
-
-        </main>
-
-    </section>
+        </section>
 
 
-    <script type="module" src="js/admin.js"></script>
+        <!-- PUBLISHED RESULTS -->
+        <section class="panel results-section">
+
+            <div class="panel-heading">
+
+                <div>
+                    <span class="section-tag">RESULT MANAGEMENT</span>
+
+                    <h2>Published Results</h2>
+
+                    <p>
+                        View, export or delete published competition events.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="export-buttons">
+
+                <button id="downloadExcel">Download Excel</button>
+
+                <button id="downloadCSV">Download CSV</button>
+
+                <button id="downloadJSON">Download JSON</button>
+
+            </div>
+
+
+            <div id="adminResults" class="results-grid">
+
+                <p class="empty-message">Loading results...</p>
+
+            </div>
+
+        </section>
+
+
+        <footer class="dashboard-footer">
+            ARENA SPORTS 2K26 · ADMINISTRATION SYSTEM
+        </footer>
+
+    </main>
+
+</section>
+
+
+<script type="module" src="js/admin.js"></script>
 
 </body>
 </html>

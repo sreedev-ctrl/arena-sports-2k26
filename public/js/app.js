@@ -1,3 +1,7 @@
+// ============================================
+// ARENA 2K26 – FIREBASE PUBLIC WEBSITE
+// ============================================
+
 import { db } from "./firebase-config.js";
 
 import {
@@ -7,270 +11,676 @@ import {
     where
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
-const teamInfo = {
+
+// ============================================
+// CONFIGURATION
+// ============================================
+
+const TEAM_INFO = {
     titans: {
         name: "TITANS",
         courses: "BSc Food Technology & BBA",
-        points: 0
+        pointsId: "titansPoints",
+        rankId: "titansRank"
     },
 
     phoenix: {
         name: "PHOENIX",
         courses: "BCom",
-        points: 0
+        pointsId: "phoenixPoints",
+        rankId: "phoenixRank"
     },
 
     spectra: {
         name: "SPECTRA",
         courses: "Psychology, BCA & BA Malayalam",
-        points: 0
+        pointsId: "spectraPoints",
+        rankId: "spectraRank"
     }
 };
 
 
-// DISPLAY LEADERBOARD
+// ============================================
+// SAFE HTML ELEMENT ACCESS
+// ============================================
 
-function updateLeaderboard() {
+function getElement(id) {
 
-    const teams = Object.entries(teamInfo)
-        .map(([id, team]) => ({
+    const element = document.getElementById(id);
+
+    if (!element) {
+        console.warn(`HTML element not found: ${id}`);
+    }
+
+    return element;
+}
+
+
+// ============================================
+// TEAM STANDINGS
+// ============================================
+
+let teamsData = {
+    titans: { points: 0 },
+    phoenix: { points: 0 },
+    spectra: { points: 0 }
+};
+
+
+// ============================================
+// RENDER TEAM STANDINGS
+// ============================================
+
+function renderTeamStandings() {
+
+    const leaderboardBody = getElement("leaderboardBody");
+
+    const teams = Object.keys(TEAM_INFO).map(id => {
+
+        return {
             id,
-            ...team
-        }))
-        .sort((a, b) => b.points - a.points);
+            name: TEAM_INFO[id].name,
+            points: Number(teamsData[id]?.points) || 0
+        };
 
-    const body = document.getElementById("leaderboardBody");
+    });
 
-    body.innerHTML = "";
+    teams.sort((a, b) => b.points - a.points);
+
+
+    // UPDATE TEAM CARDS
 
     teams.forEach((team, index) => {
 
-        const medals = ["🥇", "🥈", "🥉"];
+        const info = TEAM_INFO[team.id];
 
-        body.innerHTML += `
-            <div class="leaderboard-row">
+        const pointsElement = getElement(info.pointsId);
+        const rankElement = getElement(info.rankId);
 
-                <span class="rank-number">
-                    ${medals[index] || index + 1}
-                </span>
+        if (pointsElement) {
+            pointsElement.textContent = team.points;
+        }
 
-                <span class="team-name">
-                    ${team.name}
-                </span>
+        if (rankElement) {
 
-                <span class="points">
-                    ${team.points}
-                </span>
+            const previousTeam = teams[index - 1];
 
-            </div>
-        `;
+            const rank = previousTeam &&
+                previousTeam.points === team.points
+                ? previousTeam.rank
+                : index + 1;
 
-        document.getElementById(
-            team.id + "Points"
-        ).textContent = team.points;
+            team.rank = rank;
 
-        document.getElementById(
-            team.id + "Rank"
-        ).textContent = `RANK ${index + 1}`;
+            rankElement.textContent = `RANK ${rank}`;
+
+        } else {
+
+            team.rank = index + 1;
+
+        }
+
+    });
+
+
+    // UPDATE LEADERBOARD
+
+    if (!leaderboardBody) return;
+
+    leaderboardBody.replaceChildren();
+
+    const medals = ["🥇", "🥈", "🥉"];
+
+    teams.forEach((team, index) => {
+
+        const row = document.createElement("div");
+
+        row.className = "leaderboard-row";
+
+        const rank = document.createElement("span");
+        rank.textContent = medals[index] || `#${index + 1}`;
+
+        const name = document.createElement("span");
+        name.textContent = team.name;
+
+        const points = document.createElement("span");
+        points.textContent = team.points;
+
+        row.append(rank, name, points);
+
+        leaderboardBody.appendChild(row);
 
     });
 
 }
 
 
-// LOAD TEAMS
+// ============================================
+// FIRESTORE TEAM LISTENER
+// ============================================
 
 onSnapshot(
     collection(db, "teams"),
 
     snapshot => {
 
-        snapshot.forEach(document => {
+        teamsData = {
+            titans: { points: 0 },
+            phoenix: { points: 0 },
+            spectra: { points: 0 }
+        };
 
-            const data = document.data();
+        snapshot.forEach(documentSnapshot => {
 
-            const id = document.id.toLowerCase();
+            const teamId = documentSnapshot.id.toLowerCase();
 
-            if (teamInfo[id]) {
-                teamInfo[id].points = Number(data.points) || 0;
+            const teamData = documentSnapshot.data();
+
+            if (TEAM_INFO[teamId]) {
+
+                teamsData[teamId] = {
+                    ...teamData,
+                    points: Number(teamData.points) || 0
+                };
+
             }
 
         });
 
-        updateLeaderboard();
+        renderTeamStandings();
 
     },
 
     error => {
-        console.error("Team loading error:", error);
+
+        console.error(
+            "Team standings loading error:",
+            error
+        );
+
     }
 );
 
 
-// LOAD PUBLISHED EVENTS
+// ============================================
+// DATE FORMAT
+// ============================================
 
-const publishedEventsQuery = query(
-    collection(db, "events"),
-    where("status", "==", "published")
-);
+function formatDate(timestamp) {
 
-onSnapshot(
-    publishedEventsQuery,
+    try {
 
-    snapshot => {
+        const date = timestamp?.toDate
+            ? timestamp.toDate()
+            : new Date(timestamp);
 
-        const container = document.getElementById("liveEventsList");
-
-        container.innerHTML = "";
-
-        if (snapshot.empty) {
-
-            container.innerHTML = `
-                <div class="empty-state">
-                    No published events available yet.
-                </div>
-            `;
-
-            return;
+        if (isNaN(date.getTime())) {
+            return "";
         }
 
-        snapshot.forEach(document => {
+        return date.toLocaleDateString("en-IN", {
+            day: "numeric",
+            month: "short",
+            year: "numeric"
+        });
 
-            const event = document.data();
+    } catch (error) {
 
-            const name = event.name || event.eventName || "Sports Event";
+        console.error("Date formatting error:", error);
 
-            const category = event.category || "Competition";
+        return "";
 
-            const status = event.eventStatus || "UPCOMING";
+    }
 
-            container.innerHTML += `
+}
 
-                <div class="event-row">
 
-                    <div>
-                        <h4>${escapeHTML(name)}</h4>
-                        <p>${escapeHTML(category)}</p>
-                    </div>
+// ============================================
+// PUBLISHED RESULTS
+// ============================================
 
-                    <span class="event-status">
-                        ${escapeHTML(status.toUpperCase())}
-                    </span>
+let publishedResultsData = [];
 
-                </div>
 
-            `;
+// SHOW 4 RESULTS INITIALLY
+
+const RESULTS_PREVIEW_COUNT = 4;
+
+let showAllResults = false;
+
+
+// ============================================
+// PARTICIPANT NAME
+// ============================================
+
+function getResultParticipantName(student) {
+
+    return (
+        student.studentName ||
+        student.name ||
+        student.participantName ||
+        "Unknown Participant"
+    );
+
+}
+
+
+// ============================================
+// TEAM NAME
+// ============================================
+
+function getResultTeamName(student) {
+
+    const teamId = String(
+        student.team || ""
+    ).trim().toLowerCase();
+
+    return (
+        student.teamName ||
+        TEAM_INFO[teamId]?.name ||
+        teamId.toUpperCase() ||
+        "Unknown Team"
+    );
+
+}
+
+
+// ============================================
+// GET POINTS
+// ============================================
+
+function getResultPoints(student, eventType) {
+
+    if (
+        student.points !== undefined &&
+        student.points !== null &&
+        student.points !== ""
+    ) {
+
+        return Number(student.points) || 0;
+
+    }
+
+    const position = Number(student.position);
+
+    const type = String(eventType || "").toLowerCase();
+
+    const pointsTable = {
+
+        individual: {
+            1: 5,
+            2: 3,
+            3: 1
+        },
+
+        group: {
+            1: 10,
+            2: 5,
+            3: 3
+        }
+
+    };
+
+    return pointsTable[type]?.[position] || 0;
+
+}
+
+
+// ============================================
+// RENDER LATEST RESULTS
+// SHOW 4 + VIEW ALL
+// ============================================
+
+function renderPublishedResults() {
+
+    console.log("LATEST RESULTS FUNCTION RUNNING");
+
+    console.log(
+        "TOTAL PUBLISHED RESULTS:",
+        publishedResultsData.length
+    );
+
+    console.log(
+        "SHOW ALL:",
+        showAllResults
+    );
+
+
+    const container = getElement("eventsList");
+
+    if (!container) return;
+
+    container.replaceChildren();
+
+
+    // NO RESULTS
+
+    if (publishedResultsData.length === 0) {
+
+        const empty = document.createElement("div");
+
+        empty.className = "empty-state";
+
+        empty.textContent =
+            "No results have been published yet.";
+
+        container.appendChild(empty);
+
+        return;
+
+    }
+
+
+    // SORT RESULTS - LATEST FIRST
+
+    const results = [...publishedResultsData].sort((a, b) => {
+
+        const timeA = a.createdAt?.toMillis?.() || 0;
+
+        const timeB = b.createdAt?.toMillis?.() || 0;
+
+        return timeB - timeA;
+
+    });
+
+
+    // SHOW 4 OR ALL RESULTS
+
+    const visibleResults = showAllResults
+        ? results
+        : results.slice(0, RESULTS_PREVIEW_COUNT);
+
+
+    console.log(
+        "RESULTS CURRENTLY DISPLAYED:",
+        visibleResults.length
+    );
+
+
+    // CREATE RESULT CARDS
+
+    visibleResults.forEach(result => {
+
+        const card = document.createElement("div");
+
+        card.className = "event-card";
+
+
+        // EVENT NAME
+
+        const title = document.createElement("h3");
+
+        title.textContent =
+            result.eventName ||
+            result.name ||
+            "Sports Event";
+
+
+        // EVENT DETAILS
+
+        const details = document.createElement("p");
+
+        details.className = "event-meta";
+
+        details.textContent = [
+            result.category,
+            result.type,
+            result.gender
+        ].filter(Boolean).join(" · ");
+
+
+        // RESULT STATUS
+
+        const status = document.createElement("span");
+
+        status.className = "event-status";
+
+        status.textContent = "RESULT PUBLISHED";
+
+        card.append(title, details, status);
+
+
+        // PARTICIPANTS
+
+        const students = Array.isArray(result.students)
+            ? [...result.students]
+            : [];
+
+
+        // SORT BY POSITION
+
+        students.sort((a, b) => {
+
+            return Number(a.position || 999) -
+                Number(b.position || 999);
 
         });
 
-    },
 
-    error => {
-        console.error("Event loading error:", error);
+        // NO PARTICIPANTS
+
+        if (students.length === 0) {
+
+            const empty = document.createElement("p");
+
+            empty.className = "event-meta";
+
+            empty.textContent =
+                "No participant details available.";
+
+            card.appendChild(empty);
+
+        }
+
+
+        // PARTICIPANT DETAILS
+
+        students.forEach(student => {
+
+            const row = document.createElement("div");
+
+            row.className = "result-participant";
+
+            const position = Number(student.position);
+
+            const medals = {
+                1: "🥇",
+                2: "🥈",
+                3: "🥉"
+            };
+
+
+            // PARTICIPANT NAME AND TEAM
+
+            const participant = document.createElement("span");
+
+            participant.className = "participant-info";
+
+            const name = getResultParticipantName(student);
+
+            const team = getResultTeamName(student);
+
+            participant.textContent =
+                `${medals[position] || `#${position || "-"}`} ${name}` +
+                (team ? ` · ${team}` : "");
+
+
+            // POINTS
+
+            const points = document.createElement("span");
+
+            points.className = "result-points";
+
+            points.textContent =
+                `${getResultPoints(student, result.type)} PTS`;
+
+
+            row.append(participant, points);
+
+            card.appendChild(row);
+
+        });
+
+
+        // COMPETITION DATE
+
+        const date = formatDate(result.createdAt);
+
+        if (date) {
+
+            const dateElement = document.createElement("p");
+
+            dateElement.className = "event-date";
+
+            dateElement.textContent = date;
+
+            card.appendChild(dateElement);
+
+        }
+
+
+        container.appendChild(card);
+
+    });
+
+
+    // VIEW ALL / SHOW LESS BUTTON
+
+    if (results.length > RESULTS_PREVIEW_COUNT) {
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+
+        button.className = "view-all-results";
+
+        button.textContent = showAllResults
+            ? "SHOW LESS"
+            : `VIEW ALL RESULTS (${results.length})`;
+
+
+        button.addEventListener("click", () => {
+
+            showAllResults = !showAllResults;
+
+            renderPublishedResults();
+
+        });
+
+
+        container.appendChild(button);
+
     }
 
-);
+}
 
 
-// LOAD PUBLISHED RESULTS
+// ============================================
+// FIRESTORE RESULTS LISTENER
+// ============================================
+
+const resultsStartTime = performance.now();
+
+let firstResultsSnapshot = true;
+
 
 const publishedResultsQuery = query(
     collection(db, "results"),
     where("status", "==", "published")
 );
 
+
+console.log("FIRESTORE RESULTS LISTENER STARTING");
+
+
 onSnapshot(
     publishedResultsQuery,
 
     snapshot => {
 
-        const container = document.getElementById("resultsContainer");
+        console.log("FIRESTORE RESULTS LISTENER RUNNING");
 
-        container.innerHTML = "";
+        console.log(
+            "NUMBER OF RESULTS:",
+            snapshot.size
+        );
 
-        if (snapshot.empty) {
 
-            container.innerHTML = `
-                <div class="empty-state">
-                    No results have been published yet.
-                </div>
-            `;
+        const fetchTime =
+            (performance.now() - resultsStartTime) / 1000;
 
-            return;
-        }
 
-        const results = snapshot.docs.map(document => ({
-            id: document.id,
-            ...document.data()
+        console.log(
+            "ARENA RESULTS FETCHED:",
+            snapshot.size
+        );
+
+        console.log(
+            "RESULT FETCH TIME:",
+            fetchTime.toFixed(2),
+            "seconds"
+        );
+
+        console.log(
+            "FROM CACHE:",
+            snapshot.metadata.fromCache
+        );
+
+
+        // SAVE RESULTS
+
+        publishedResultsData = snapshot.docs.map(docSnapshot => ({
+            id: docSnapshot.id,
+            ...docSnapshot.data()
         }));
 
-        results.sort((a, b) => {
 
-            const timeA = a.publishedAt?.toMillis?.() || 0;
-            const timeB = b.publishedAt?.toMillis?.() || 0;
+        // MEASURE RENDERING TIME
 
-            return timeB - timeA;
+        const renderStartTime = performance.now();
 
-        });
+        renderPublishedResults();
 
-        results.forEach(result => {
+        const renderTime =
+            (performance.now() - renderStartTime) / 1000;
 
-            const eventName = result.eventName || "Sports Event";
 
-            const winner = result.winner || result.participantName || "Participant";
+        console.log(
+            "RESULT RENDER TIME:",
+            renderTime.toFixed(2),
+            "seconds"
+        );
 
-            const team = result.teamName || result.team || "";
 
-            const points = Number(result.points) || 0;
+        // FIRST SNAPSHOT INFORMATION
 
-            container.innerHTML += `
+        if (firstResultsSnapshot) {
 
-                <div class="result-card">
+            console.log(
+                "FIRST RESULTS SNAPSHOT RECEIVED."
+            );
 
-                    <div>
-                        <h3>${escapeHTML(eventName)}</h3>
+            firstResultsSnapshot = false;
 
-                        <p>
-                            ${escapeHTML(winner)}
-                            ${team ? " · " + escapeHTML(team) : ""}
-                        </p>
-                    </div>
-
-                    <span class="result-points">
-                        ${points} PTS
-                    </span>
-
-                </div>
-
-            `;
-
-        });
+        }
 
     },
 
     error => {
-        console.error("Results loading error:", error);
-    }
 
+        console.error(
+            "Published results loading error:",
+            error
+        );
+
+    }
 );
 
 
-// BROADCAST MESSAGE
+// ============================================
+// ARENA 2K26 – APP INITIALIZED
+// ============================================
 
-function escapeHTML(value) {
-
-    return String(value).replace(/[&<>"']/g, character => {
-
-        const entities = {
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#039;"
-        };
-
-        return entities[character];
-
-    });
-
-}
+console.log(
+    "ARENA 2K26 public scoreboard initialized."
+);

@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -19,402 +20,393 @@
 
 <body>
 
-    <!-- NAVIGATION -->
+<header class="navbar">
 
-    <header class="navbar">
+    <a href="#home" class="logo">
+        <span class="logo-icon">A</span>
+        <span>ARENA<span class="logo-year">26</span></span>
+    </a>
 
-        <a href="#" class="logo">
-            <span class="logo-icon">A</span>
-            <span>ARENA<span class="logo-year">26</span></span>
-        </a>
+    <nav>
+        <a href="#home" class="active">HOME</a>
+        <a href="#live">LIVE</a>
+        <a href="#teams">TEAMS</a>
+        <a href="#events">EVENTS</a>
+        <a href="#results">RESULTS</a>
+        <a href="#leaderboard">STANDINGS</a>
+    </nav>
 
-        <nav>
-            <a href="#home" class="active">HOME</a>
-            <a href="#live">LIVE</a>
-            <a href="#teams">TEAMS</a>
-            <a href="#events">EVENTS</a>
-            <a href="#results">RESULTS</a>
-            <a href="#leaderboard">STANDINGS</a>
-        </nav>
+    <a href="#live" class="nav-live">
+        <span></span> LIVE SCORES
+    </a>
 
-        <a href="#live" class="nav-live">
-            <span></span> LIVE SCORES
-        </a>
-
-    </header>
+</header>
 
 
-    <!-- HERO SECTION -->
+<main>
 
-    <main>
+    <!-- HERO -->
 
-        <section class="hero" id="home">
+    <section class="hero" id="home">
 
-            <div class="hero-content">
+        <div class="hero-content">
 
-                <div class="eyebrow">
-                    <span></span>
-                    ANNUAL SPORTS MEET 2026
-                </div>
+            <div class="eyebrow">
+                <span></span>
+                ANNUAL SPORTS MEET 2026
+            </div>
 
-                <h1>
-                    THIS IS<br>
-                    <span>ARENA.</span>
-                </h1>
+            <h1>
+                THIS IS<br>
+                <span>ARENA.</span>
+            </h1>
 
-                <p class="hero-description">
-                    Three teams. One championship.
-                    A celebration of speed, strength and spirit.
-                </p>
+            <p class="hero-description">
+                Three teams. One championship.
+                A celebration of speed, strength and spirit.
+            </p>
 
-                <div class="hero-buttons">
+            <div class="hero-buttons">
 
-                    <a href="#leaderboard" class="btn-primary">
-                        VIEW STANDINGS ↗
-                    </a>
+                <a href="#leaderboard" class="btn-primary">
+                    VIEW STANDINGS ↗
+                </a>
 
-                    <a href="#events" class="btn-outline">
-                        EXPLORE EVENTS
-                    </a>
-
-                </div>
+                <a href="#events" class="btn-outline">
+                    EXPLORE EVENTS
+                </a>
 
             </div>
 
-            <div class="hero-side">
+        </div>
 
-                <div class="hero-number">26</div>
+        <div class="hero-side">
 
-                <div class="hero-caption">
-                    THE CHAMPIONSHIP<br>
-                    SEASON
-                </div>
+            <div class="hero-number">26</div>
 
-                <div class="hero-decoration"></div>
-
+            <div class="hero-caption">
+                THE CHAMPIONSHIP<br>
+                SEASON
             </div>
 
-            <div class="hero-bottom">
-                <span>COMPETE WITH PRIDE.</span>
-                <span>PLAY WITH PURPOSE.</span>
-                <span>WIN WITH HONOUR.</span>
+            <div class="hero-decoration"></div>
+
+        </div>
+
+        <div class="hero-bottom">
+            <span>COMPETE WITH PRIDE.</span>
+            <span>PLAY WITH PURPOSE.</span>
+            <span>WIN WITH HONOUR.</span>
+        </div>
+
+    </section>
+
+
+    <!-- LIVE -->
+
+    <section class="section live-section" id="live">
+
+        <div class="section-heading">
+
+            <div>
+                <div class="section-label">THE ACTION CENTRE</div>
+                <h2>LIVE <span>ARENA</span></h2>
             </div>
 
-        </section>
+            <div class="live-status">
+                <span></span> LIVE UPDATES
+            </div>
 
+        </div>
 
-        <!-- LIVE BROADCAST -->
+        <div class="broadcast-panel">
 
-        <section class="section live-section" id="live">
+            <div class="broadcast-top">
+                <span>ARENA BROADCAST</span>
+                <span class="broadcast-badge">● OFFICIAL</span>
+            </div>
 
-            <div class="section-heading">
+            <div class="broadcast-main">
+
+                <div class="broadcast-icon">🏁</div>
 
                 <div>
-                    <div class="section-label">THE ACTION CENTRE</div>
-                    <h2>LIVE <span>ARENA</span></h2>
-                </div>
+                    <div class="broadcast-tag">SPORTS COVERAGE</div>
 
-                <div class="live-status">
-                    <span></span> LIVE UPDATES
-                </div>
+                    <h3 id="broadcast-title">
+                        THE COMPETITION STARTS HERE.
+                    </h3>
 
-            </div>
-
-            <div class="broadcast-panel">
-
-                <div class="broadcast-top">
-                    <span>ARENA BROADCAST</span>
-                    <span class="broadcast-badge">● OFFICIAL</span>
-                </div>
-
-                <div class="broadcast-main">
-
-                    <div class="broadcast-icon">🏁</div>
-
-                    <div>
-                        <div class="broadcast-tag">SPORTS COVERAGE</div>
-                        <h3 id="broadcast-title">
-                            THE COMPETITION STARTS HERE.
-                        </h3>
-                        <p id="broadcast-description">
-                            Follow every event, every performance
-                            and every championship moment.
-                        </p>
-                    </div>
-
-                </div>
-
-                <div class="broadcast-footer">
-                    <span>ARENA 2K26</span>
-                    <span>OFFICIAL LIVE SCOREBOARD</span>
+                    <p id="broadcast-description">
+                        Follow every event, every performance
+                        and every championship moment.
+                    </p>
                 </div>
 
             </div>
 
-            <div class="live-events">
-
-                <div class="subheading">
-                    <h3>EVENT CENTRE</h3>
-                    <span>RECENT ACTIVITY</span>
-                </div>
-
-                <div id="liveEventsList" class="event-list">
-
-                    <div class="empty-state">
-                        No published events available yet.
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- TEAMS -->
-
-        <section class="section teams-section" id="teams">
-
-            <div class="section-heading">
-
-                <div>
-                    <div class="section-label">THE CONTENDERS</div>
-                    <h2>MEET THE <span>TEAMS</span></h2>
-                </div>
-
-                <p class="heading-description">
-                    Three identities. One ultimate goal.
-                </p>
-
-            </div>
-
-            <div class="teams-grid">
-
-                <article class="team-card titans">
-
-                    <div class="team-top">
-                        <span>TEAM 01</span>
-                        <span>♜</span>
-                    </div>
-
-                    <div class="team-emblem">T</div>
-
-                    <h3>TITANS</h3>
-
-                    <p>BSc Food Technology & BBA</p>
-
-                    <div class="team-stat">
-                        <span>CHAMPIONSHIP POINTS</span>
-                        <strong id="titansPoints">0</strong>
-                    </div>
-
-                    <div class="team-rank" id="titansRank">RANK --</div>
-
-                </article>
-
-
-                <article class="team-card phoenix">
-
-                    <div class="team-top">
-                        <span>TEAM 02</span>
-                        <span>✦</span>
-                    </div>
-
-                    <div class="team-emblem">P</div>
-
-                    <h3>PHOENIX</h3>
-
-                    <p>BCom</p>
-
-                    <div class="team-stat">
-                        <span>CHAMPIONSHIP POINTS</span>
-                        <strong id="phoenixPoints">0</strong>
-                    </div>
-
-                    <div class="team-rank" id="phoenixRank">RANK --</div>
-
-                </article>
-
-
-                <article class="team-card spectra">
-
-                    <div class="team-top">
-                        <span>TEAM 03</span>
-                        <span>✧</span>
-                    </div>
-
-                    <div class="team-emblem">S</div>
-
-                    <h3>SPECTRA</h3>
-
-                    <p>Psychology, BCA & BA Malayalam</p>
-
-                    <div class="team-stat">
-                        <span>CHAMPIONSHIP POINTS</span>
-                        <strong id="spectraPoints">0</strong>
-                    </div>
-
-                    <div class="team-rank" id="spectraRank">RANK --</div>
-
-                </article>
-
-            </div>
-
-        </section>
-
-
-        <!-- LEADERBOARD -->
-
-        <section class="section leaderboard-section" id="leaderboard">
-
-            <div class="section-heading">
-
-                <div>
-                    <div class="section-label">THE CHAMPIONSHIP RACE</div>
-                    <h2>TEAM <span>STANDINGS</span></h2>
-                </div>
-
-                <span class="updated-label">LIVE DATABASE</span>
-
-            </div>
-
-            <div class="leaderboard">
-
-                <div class="leaderboard-header">
-                    <span>RANK</span>
-                    <span>TEAM</span>
-                    <span>POINTS</span>
-                </div>
-
-                <div id="leaderboardBody">
-
-                    <div class="empty-state">
-                        Waiting for championship data...
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- EVENTS -->
-
-        <section class="section events-section" id="events">
-
-            <div class="section-heading">
-
-                <div>
-                    <div class="section-label">THE COMPETITION</div>
-                    <h2>SPORTS <span>DISCIPLINES</span></h2>
-                </div>
-
-            </div>
-
-            <div class="sports-grid">
-
-                <div class="sport-card">
-                    <span>01</span>
-                    <div class="sport-icon">🏃</div>
-                    <h3>TRACK EVENTS</h3>
-                    <p>100M · 200M · 400M · 800M · 1500M · 3000M</p>
-                </div>
-
-                <div class="sport-card">
-                    <span>02</span>
-                    <div class="sport-icon">🚶</div>
-                    <h3>WALKING</h3>
-                    <p>1500M MEN · 800M WOMEN</p>
-                </div>
-
-                <div class="sport-card">
-                    <span>03</span>
-                    <div class="sport-icon">🏃‍♂️</div>
-                    <h3>RELAY</h3>
-                    <p>4×100M · 4×400M</p>
-                </div>
-
-                <div class="sport-card">
-                    <span>04</span>
-                    <div class="sport-icon">🥏</div>
-                    <h3>THROWING</h3>
-                    <p>JAVELIN · SHOT PUT · DISCUS · HAMMER</p>
-                </div>
-
-                <div class="sport-card">
-                    <span>05</span>
-                    <div class="sport-icon">🦘</div>
-                    <h3>JUMPING</h3>
-                    <p>LONG JUMP · HIGH JUMP</p>
-                </div>
-
-                <div class="sport-card">
-                    <span>06</span>
-                    <div class="sport-icon">🎖️</div>
-                    <h3>MARCH PAST</h3>
-                    <p>TEAM PRESENTATION</p>
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- RESULTS -->
-
-        <section class="section results-section" id="results">
-
-            <div class="section-heading">
-
-                <div>
-                    <div class="section-label">OFFICIAL PERFORMANCE RECORDS</div>
-                    <h2>LATEST <span>RESULTS</span></h2>
-                </div>
-
-                <span class="updated-label">PUBLISHED RESULTS</span>
-
-            </div>
-
-            <div id="resultsContainer" class="results-container">
-
-                <div class="empty-state">
-                    No results have been published yet.
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- FOOTER -->
-
-        <footer>
-
-            <div class="footer-main">
-
-                <div class="footer-logo">
-                    ARENA<span>26</span>
-                </div>
-
-                <p>
-                    Strength. Speed. Spirit.<br>
-                    The championship belongs to those who compete.
-                </p>
-
-            </div>
-
-            <div class="footer-bottom">
-                <span>© 2026 ARENA SPORTS MEET</span>
+            <div class="broadcast-footer">
+                <span>ARENA 2K26</span>
                 <span>OFFICIAL LIVE SCOREBOARD</span>
             </div>
 
-        </footer>
+        </div>
 
-    </main>
+    </section>
 
 
-    <script type="module" src="js/app.js"></script>
+    <!-- TEAMS -->
+
+    <section class="section teams-section" id="teams">
+
+        <div class="section-heading">
+
+            <div>
+                <div class="section-label">THE CONTENDERS</div>
+                <h2>MEET THE <span>TEAMS</span></h2>
+            </div>
+
+            <p class="heading-description">
+                Three identities. One ultimate goal.
+            </p>
+
+        </div>
+
+        <div class="teams-grid">
+
+            <article class="team-card titans">
+
+                <div class="team-top">
+                    <span>TEAM 01</span>
+                    <span>♜</span>
+                </div>
+
+                <div class="team-emblem">T</div>
+
+                <h3>TITANS</h3>
+
+                <p>BSc Food Technology & BBA</p>
+
+                <div class="team-stat">
+                    <span>CHAMPIONSHIP POINTS</span>
+                    <strong id="titansPoints">0</strong>
+                </div>
+
+                <div class="team-rank" id="titansRank">RANK --</div>
+
+            </article>
+
+
+            <article class="team-card phoenix">
+
+                <div class="team-top">
+                    <span>TEAM 02</span>
+                    <span>✦</span>
+                </div>
+
+                <div class="team-emblem">P</div>
+
+                <h3>PHOENIX</h3>
+
+                <p>BCom</p>
+
+                <div class="team-stat">
+                    <span>CHAMPIONSHIP POINTS</span>
+                    <strong id="phoenixPoints">0</strong>
+                </div>
+
+                <div class="team-rank" id="phoenixRank">RANK --</div>
+
+            </article>
+
+
+            <article class="team-card spectra">
+
+                <div class="team-top">
+                    <span>TEAM 03</span>
+                    <span>✧</span>
+                </div>
+
+                <div class="team-emblem">S</div>
+
+                <h3>SPECTRA</h3>
+
+                <p>Psychology, BCA & BA Malayalam</p>
+
+                <div class="team-stat">
+                    <span>CHAMPIONSHIP POINTS</span>
+                    <strong id="spectraPoints">0</strong>
+                </div>
+
+                <div class="team-rank" id="spectraRank">RANK --</div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- STANDINGS -->
+
+    <section class="section leaderboard-section" id="leaderboard">
+
+        <div class="section-heading">
+
+            <div>
+                <div class="section-label">THE CHAMPIONSHIP RACE</div>
+                <h2>TEAM <span>STANDINGS</span></h2>
+            </div>
+
+            <span class="updated-label">LIVE DATABASE</span>
+
+        </div>
+
+        <div class="leaderboard">
+
+            <div class="leaderboard-header">
+                <span>RANK</span>
+                <span>TEAM</span>
+                <span>POINTS</span>
+            </div>
+
+            <div id="leaderboardBody">
+
+                <div class="empty-state">
+                    Waiting for championship data...
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- EVENTS -->
+
+    <section class="section events-section" id="events">
+
+        <div class="section-heading">
+
+            <div>
+                <div class="section-label">THE COMPETITION</div>
+                <h2>SPORTS <span>DISCIPLINES</span></h2>
+            </div>
+
+        </div>
+
+        <div class="sports-grid">
+
+            <div class="sport-card">
+                <span>01</span>
+                <div class="sport-icon">🏃</div>
+                <h3>TRACK EVENTS</h3>
+                <p>100M · 200M · 400M · 800M · 1500M · 3000M</p>
+            </div>
+
+            <div class="sport-card">
+                <span>02</span>
+                <div class="sport-icon">🚶</div>
+                <h3>WALKING</h3>
+                <p>1500M MEN · 800M WOMEN</p>
+            </div>
+
+            <div class="sport-card">
+                <span>03</span>
+                <div class="sport-icon">🏃‍♂️</div>
+                <h3>RELAY</h3>
+                <p>4×100M · 4×400M</p>
+            </div>
+
+            <div class="sport-card">
+                <span>04</span>
+                <div class="sport-icon">🥏</div>
+                <h3>THROWING</h3>
+                <p>JAVELIN · SHOT PUT · DISCUS · HAMMER</p>
+            </div>
+
+            <div class="sport-card">
+                <span>05</span>
+                <div class="sport-icon">🦘</div>
+                <h3>JUMPING</h3>
+                <p>LONG JUMP · HIGH JUMP</p>
+            </div>
+
+            <div class="sport-card">
+                <span>06</span>
+                <div class="sport-icon">🎖️</div>
+                <h3>MARCH PAST</h3>
+                <p>TEAM PRESENTATION</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- RESULTS -->
+
+    <section class="section results-section" id="results">
+
+        <div class="section-heading">
+
+            <div>
+                <div class="section-label">OFFICIAL PERFORMANCE RECORDS</div>
+                <h2>LATEST <span>RESULTS</span></h2>
+            </div>
+
+            <span class="updated-label">PUBLISHED RESULTS</span>
+
+        </div>
+
+        <div id="eventsList" class="event-list">
+
+            <div class="empty-state">
+                Loading published events...
+            </div>
+
+        </div>
+
+        <div id="resultsContainer" class="results-container">
+
+            <div class="empty-state">
+                No results have been published yet.
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-main">
+
+            <div class="footer-logo">
+                ARENA<span>26</span>
+            </div>
+
+            <p>
+                Strength. Speed. Spirit.<br>
+                The championship belongs to those who compete.
+            </p>
+
+        </div>
+
+        <div class="footer-bottom">
+            <span>© 2026 ARENA SPORTS MEET</span>
+            <span>OFFICIAL LIVE SCOREBOARD</span>
+        </div>
+
+    </footer>
+
+</main>
+
+<script type="module" src="js/app.js"></script>
 
 </body>
 </html>
+```
